@@ -1,16 +1,16 @@
 % --- replicate runExperiment's screen setup ---
-%rigInfo = rigParameters();
+rigInfo = rigParameters();
 %rigInfo.doScreenTransform = false;
 %rigInfo.doScreenFlip      = false;
-rigInfo = VRRigInfo;
+%rigInfo = VRRigInfo;
 expInfo.OFFLINE=false;
 evalc('Screen(''Preference'',''VisualDebugLevel'', 0)');
 Screen('Preference', 'SkipSyncTests', 1);
 
 thisScreen = rigInfo.screenNumber;
-%screenInfo = prepareScreenVR(thisScreen, rigInfo);
-myscreen = prepareScreen(2,rigInfo,expInfo);
-q
+screenInfo = prepareScreenVR(thisScreen, rigInfo);
+%myscreen = prepareScreenVR(2,rigInfo,expInfo);q
+
 win = screenInfo.windowPtr;          % <-- here's your windowPtr
 
 fprintf('screenRect: %s\n', mat2str(screenInfo.screenRect));
@@ -23,13 +23,14 @@ test = repmat(test, 1, 1, 3);
 
 tex = Screen('MakeTexture', win, test);
 Screen('DrawTexture', win, tex, [], screenInfo.screenRect, 0);
+pre = Screen('GetImage' ...
+    , win, [], 'drawBuffer');
+q
+Screen('Flip', win,[],1);
+post = Screen('GetImage', win, [], 'frontBuffer');
 
-pre = Screen('GetImage', win, [], 'drawBuffer');
-Screen('Flip', win);
-post = Screen('GetImage', win, [], 'backBuffer');
-
-%imwrite(pre(:,:,1:3),  'capture_pre_warp.png');
-%imwrite(post(:,:,1:3), 'capture_post_warp.png');
+imwrite(pre(:,:,1:3),  'capture_pre_warp2.png');
+imwrite(post(:,:,1:3), 'capture_post_warp2.png');
 fprintf('pre: %dx%d, post: %dx%d\n', size(pre,2), size(pre,1), size(post,2), size(post,1));
 
 KbWait;              % look at the screen, press any key
