@@ -12,7 +12,7 @@ waitframes = round(prefRefreshTime / ifi);
 trStartMessage = sprintf('TrialStart %s %s %s %d',...
     expInfo.animalName, expInfo.dateStr, expInfo.sessionName, runInfo.currTrial);
 rigInfo = rigInfo.sendUDPmessage(rigInfo, trStartMessage); 
-VRLogMessage(expInfo,trStartMessage);
+VRLogMessage(expInfo, trStartMessage, true); % deferred: flushed at trialEnd
 
 roomLength = expInfo.roomLength(runInfo.currTrial);
 numVRFrames = size(runInfo.vrEnvs{runInfo.vrEnvIdx},4);

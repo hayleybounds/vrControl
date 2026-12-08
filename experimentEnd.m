@@ -13,6 +13,7 @@ VRLogMessage(expInfo, VRmessage);
 
 VRLogMessage(expInfo);
 VRLogMessage(expInfo);
+VRLogFlush(expInfo); % anything still buffered from the last trial
 
 rigInfo.closeUDPports(rigInfo);
 

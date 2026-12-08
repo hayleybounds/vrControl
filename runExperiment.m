@@ -336,6 +336,7 @@ try
     VRmessage = sprintf('CRASH for animal %s, on date %s, session %s, trialNum %d: %s', ...
         expInfo.animalName, expInfo.dateStr, expInfo.sessionName, runInfo.currTrial, ME.message);
     VRLogMessage(expInfo, VRmessage);
+    VRLogFlush(expInfo); % make sure nothing buffered is lost
 catch, end
 try
     rigInfo.sendUDPmessage(rigInfo, ['ExpEnd ' expInfo.animalName ' ' expInfo.dateStr ' ' expInfo.sessionName]);
