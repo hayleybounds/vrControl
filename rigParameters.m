@@ -247,10 +247,11 @@ switch upper(hostname)
     case 'IBL-MESO-STIM'
         % TODO: placeholder values copied from ZAANLAND -- verify on the rig
         rigInfo.computerName = 'IBL-MESO-STIM';
-        rigInfo.localFigurePosition = [1300 -900]; % TODO
+        disp('im on meso')
+        rigInfo.localFigurePosition = [100,100]; % TODO
         rigInfo.screenNumber = 2; % TODO
         rigInfo.screenDist = 10; % TODO
-        rigInfo.dialogueXYPosition = [900 -900]; % TODO
+        rigInfo.dialogueXYPosition = [100,100]; % TODO
 
         rigInfo.NIdevID = 'Dev1';
         rigInfo.NIsessRate = 5000;
@@ -258,9 +259,9 @@ switch upper(hostname)
         rigInfo.NILicEnc = '';
         rigInfo.NIRewVal = 'ao0';
         rigInfo.photodiodePos  = 'right'; % TODO
-        rigInfo.photodiodeSize = [450 125]; % TODO
-        rigInfo.rotEncPos = 'left';
-        rigInfo.rotEncSign = -1; % TODO
+        rigInfo.photodiodeSize = [150 125]; % TODO
+        rigInfo.rotEncPos = 'right';
+        rigInfo.rotEncSign = 1; % TODO
         rigInfo.wheelToVR = 4000;
         rigInfo.wheelRadius = 17/2;
         rigInfo.lickEncoderAvailable = false;
@@ -279,7 +280,7 @@ switch upper(hostname)
         rigInfo.filenameScreenCalib = 'halfcyclindercalib_22102021.mat'; % same as ZEELAND
         rigInfo.doScreenTransform = true;
         rigInfo.doScreenFlip = true;
-        rigInfo.WaterCalibrationFile = 'IBLMesoStim_water_calibs'; % TODO
+        rigInfo.WaterCalibrationFile = 'IBL-MESO-STIM_water_calibs.mat'; % TODO
 
         % Dummy #1: operateTrial sends per-frame messages to connection #2,
         % so Timeline must be #2. This slot just sinks messages locally.
@@ -288,7 +289,7 @@ switch upper(hostname)
 
         % Timeline
         rigInfo.connectPCs{2} = 'ZIGZAG';
-        rigInfo.connectPortnr{2} = 1004; % presumed, verify
+        rigInfo.connectPortnr{2} = 1001; 
         rigInfo.numConnect = length(rigInfo.connectPCs);
         rigInfo.sendTTL = 0;
         rigInfo.TTLchannel = 'Port0/Line0';

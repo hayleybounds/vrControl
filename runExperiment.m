@@ -88,6 +88,15 @@ elseif strcmp(rigInfo.photodiodePos,'left')
     hwInfo.photodiodeRect = struct('rect',[0 0 rigInfo.photodiodeSize(1)-1  ...
         rigInfo.photodiodeSize(2)-1], ...
         'colorOn', [1 1 1], 'colorOff', [0 0 0]);
+elseif strcmp(rigInfo.photodiodePos,'centerBottomRight')
+    % bottom-right corner of the middle third (centre monitor of a 3-screen span)
+    xR = round(2*hwInfo.screenInfo.Xmax/3);
+    yB = hwInfo.screenInfo.Ymax;
+    hwInfo.photodiodeRect = struct('rect',[xR - rigInfo.photodiodeSize(1), ...
+        yB - rigInfo.photodiodeSize(2), xR, yB], ...
+        'colorOn', [1 1 1], 'colorOff', [0 0 0]);
+else
+    error('Unknown rigInfo.photodiodePos: %s', rigInfo.photodiodePos);
 end
 
 if ~rigInfo.useKeyboard
