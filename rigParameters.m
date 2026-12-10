@@ -248,18 +248,18 @@ switch upper(hostname)
         % TODO: placeholder values copied from ZAANLAND -- verify on the rig
         rigInfo.computerName = 'IBL-MESO-STIM';
         disp('im on meso')
-        rigInfo.localFigurePosition = [100,100]; % TODO
+        rigInfo.localFigurePosition = [100,100]; 
         rigInfo.screenNumber = 2; % TODO
-        rigInfo.screenDist = 10; % TODO
-        rigInfo.dialogueXYPosition = [100,100]; % TODO
+        rigInfo.screenDist = 10; 
+        rigInfo.dialogueXYPosition = [100,100]; 
 
         rigInfo.NIdevID = 'Dev1';
         rigInfo.NIsessRate = 5000;
         rigInfo.NIRotEnc = 'ctr0';
         rigInfo.NILicEnc = '';
         rigInfo.NIRewVal = 'ao0';
-        rigInfo.photodiodePos  = 'right'; % TODO
-        rigInfo.photodiodeSize = [150 125]; % TODO
+        rigInfo.photodiodePos  = [3350 950 3880 1024];%[2290 950 2335 1024];
+        rigInfo.photodiodeSize = [600 600]; % TODO
         rigInfo.rotEncPos = 'right';
         rigInfo.rotEncSign = 1; % TODO
         rigInfo.wheelToVR = 4000;
@@ -275,24 +275,31 @@ switch upper(hostname)
 
         rigInfo.PrefRefreshRate = 30;
 
-        rigInfo.dirSave = 'C:\Users\Experiment\Documents\animalData'; % TODO
+        rigInfo.dirSave = 'C:\Users\IBL\Documents\animalData'; % TODO
         rigInfo.dirScreenCalib = fileparts(mfilename('fullpath')); % repo folder
         rigInfo.filenameScreenCalib = 'halfcyclindercalib_22102021.mat'; % same as ZEELAND
         rigInfo.doScreenTransform = true;
         rigInfo.doScreenFlip = true;
         rigInfo.WaterCalibrationFile = 'IBL-MESO-STIM_water_calibs.mat'; % TODO
 
-        % Dummy #1: operateTrial sends per-frame messages to connection #2,
-        % so Timeline must be #2. This slot just sinks messages locally.
-        rigInfo.connectPCs{1} = 'localhost';
-        rigInfo.connectPortnr{1} = 9999;
+       
 
         % Timeline
-        rigInfo.connectPCs{2} = 'ZIGZAG';
-        rigInfo.connectPortnr{2} = 1001; 
+        rigInfo.connectPCs{1} = 'ZIGZAG';
+        rigInfo.connectPortnr{1} = 1001; 
+        % Dummy #2: operateTrial sends per-frame messages to connection #2,
+        % so Timeline shouldnt be number 2?This slot just sinks messages locally.
+        rigInfo.connectPCs{2} = 'localhost';
+        rigInfo.connectPortnr{2} = 9999;
+        
+        %Imaging
+        rigInfo.connectPCs{3} = 'DESKTOP-AKP5ABA';
+        rigInfo.connectPortnr{3} = 1001;
+        
         rigInfo.numConnect = length(rigInfo.connectPCs);
         rigInfo.sendTTL = 0;
         rigInfo.TTLchannel = 'Port0/Line0';
+        
 
     case 'DESKTOP-C0GU3US'
         rigInfo.localFigurePosition = [680 500];
