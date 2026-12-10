@@ -55,6 +55,7 @@ while ~runInfo.move2NextTrial && ~runInfo.abort
     trialInfo.pdLevel(runInfo.currTrial,runInfo.flipIdx) = runInfo.pdLevel;
     Screen('FillRect', hwInfo.screenInfo.windowPtr, mod(runInfo.pdLevel,2)*255, hwInfo.photodiodeRect.rect);
     vbl=Screen('Flip', hwInfo.screenInfo.windowPtr,vbl+(waitframes-0.5)*ifi,2);
+    Screen('Close', imageTexture); % free each frame's texture, or they pile up in VRAM -> lag then crash
     runInfo.pdLevel = mod(runInfo.pdLevel+1,2); % update every photodiode flip
     
     % And send update to timeline (post flip is more accurate)
@@ -265,6 +266,7 @@ imageTexture = Screen('MakeTexture', hwInfo.screenInfo.windowPtr, hwInfo.screenI
 Screen('DrawTexture', hwInfo.screenInfo.windowPtr, imageTexture, [], hwInfo.screenInfo.screenRect, 0);
 Screen('FillRect', hwInfo.screenInfo.windowPtr, runInfo.pdLevel*255, hwInfo.photodiodeRect.rect);
 Screen('Flip', hwInfo.screenInfo.windowPtr,vbl+(waitframes-0.5)*ifi,0);
+Screen('Close', imageTexture);
 runInfo.pdLevel = mod(runInfo.pdLevel+1,2);
 
 % Gray out the experimenter preview too, so it matches the blank VR screen during the ITI
